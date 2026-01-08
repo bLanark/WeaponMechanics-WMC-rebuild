@@ -2,7 +2,7 @@
 # Core Minecraft dependencies
 brigadier = "1.3.10"
 paper = "1.21.11-R0.1-SNAPSHOT"
-packetEvents = "2.8.0"
+packetEvents = "2.11.1"
 
 # External "hooks" or plugins that we might interact with
 mechanicsCore = "4.2.0-SNAPSHOT"
