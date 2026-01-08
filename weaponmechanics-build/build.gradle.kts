@@ -34,8 +34,6 @@ paperPluginYaml {
         server("WorldEdit", required = false)
         server("WorldGuard", required = false)
         server("PlaceholderAPI", required = false)
-        server("MythicMobs", required = false)
-        server("Geyser-Spigot", required = false)
     }
 }
 

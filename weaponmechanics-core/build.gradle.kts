@@ -10,12 +10,13 @@ plugins {
 dependencies {
     // Core Minecraft dependencies
     compileOnly(libs.paper)
+    //compileOnly(libs.mechanicsCore)
+    //implementation(files("depends/mechanicscore-build-4.2.2.jar"))
     compileOnly(libs.mechanicsCore)
     compileOnly(libs.packetEvents)
 
     // External "hooks" or plugins that we might interact with
     compileOnly(libs.placeholderApi)
-    compileOnly(libs.mythicMobs)
     compileOnly(libs.vivecraft)
 
     // Shaded dependencies
@@ -132,35 +133,6 @@ jreleaser {
     signing {
         active.set(Active.ALWAYS)
         armored.set(true)
-    }
-
-    deploy {
-        maven {
-            mavenCentral {
-                create("releaseDeploy") {
-                    active.set(Active.RELEASE)
-                    url.set("https://central.sonatype.com/api/v1/publisher")
-                    // run ./gradlew weaponmechanics-core:publish before deployment
-                    stagingRepository("build/staging-deploy")
-                    // Credentials (JRELEASER_MAVENCENTRAL_USERNAME, JRELEASER_MAVENCENTRAL_PASSWORD or JRELEASER_MAVENCENTRAL_TOKEN)
-                    // will be picked up from ~/.jreleaser/config.toml
-                    maxRetries = 200
-                }
-            }
-
-            nexus2 {
-                create("sonatypeSnapshots") {
-                    active.set(Active.SNAPSHOT)
-                    url.set("https://central.sonatype.com/repository/maven-snapshots/")
-                    snapshotUrl.set("https://central.sonatype.com/repository/maven-snapshots/")
-                    applyMavenCentralRules = true
-                    snapshotSupported = true
-                    closeRepository = true
-                    releaseRepository = true
-                    stagingRepository("build/staging-deploy")
-                }
-            }
-        }
     }
 
     distributions {

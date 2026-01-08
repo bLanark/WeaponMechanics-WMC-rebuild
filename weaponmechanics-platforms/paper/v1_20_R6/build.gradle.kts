@@ -11,7 +11,8 @@ dependencies {
     compileOnly(project(":weaponmechanics-core"))
 
     compileOnly(libs.mechanicsCore)
+    //implementation(files("depends/mechanicscore-build-4.2.2.jar"))
     compileOnly(libs.foliaScheduler)
 
-    paperweight.paperDevBundle("1.21.3-R0.1-SNAPSHOT")
+    paperweight.paperDevBundle("1.20.6-R0.1-SNAPSHOT")
 }

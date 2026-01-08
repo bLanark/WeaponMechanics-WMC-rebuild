@@ -62,10 +62,6 @@ public class TriggerEntityListeners implements Listener {
         if (victim.hasMetadata("doing-weapon-damage"))
             return;
 
-        // MythicMobs damage skill support. Holding a gun while dealing damage normally triggers this
-        if (victim.hasMetadata("skill-damage"))
-            return;
-
         EntityDamageEvent.DamageCause cause = e.getCause();
         boolean isSweep = cause == EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK;
         if (cause != EntityDamageEvent.DamageCause.ENTITY_ATTACK && !isSweep)

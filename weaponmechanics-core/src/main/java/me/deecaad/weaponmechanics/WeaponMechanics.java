@@ -24,7 +24,6 @@ import me.deecaad.core.mechanics.conditions.Condition;
 import me.deecaad.core.mechanics.defaultmechanics.Mechanic;
 import me.deecaad.core.mechanics.targeters.Targeter;
 import me.deecaad.core.utils.FileUtil;
-import me.deecaad.weaponmechanics.lib.MythicMobsLoader;
 import me.deecaad.weaponmechanics.listeners.ExplosionInteractionListeners;
 import me.deecaad.weaponmechanics.listeners.ResourcePackListener;
 import me.deecaad.weaponmechanics.listeners.WeaponListeners;
@@ -283,16 +282,6 @@ public class WeaponMechanics extends MechanicsPlugin {
             debugger.warning("Failed to register ResourcePackListener... users will not automatically download the resource pack!");
         } else {
             pm.registerEvents(resourcePackListener, this);
-        }
-
-        if (pm.isPluginEnabled("MythicMobs")) {
-            PluginDescriptionFile desc = pm.getPlugin("MythicMobs").getDescription();
-            if (!desc.getVersion().split("\\.")[0].contains("5")) {
-                debugger.warning("Could not hook into MythicMobs because it is outdated");
-            } else {
-                pm.registerEvents(new MythicMobsLoader(), this);
-                debugger.info("Hooked in MythicMobs " + desc.getVersion());
-            }
         }
 
         return super.handleListeners();
